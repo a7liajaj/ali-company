@@ -79,7 +79,7 @@
   /* joystick */
   #joy {
     position:absolute; z-index:20; width:124px; height:124px; border-radius:50%;
-    inset-inline-end:16px; bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    inset-inline-end:16px; bottom:calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:rgba(11,18,32,.45); border:1.5px solid rgba(227,197,88,.5); touch-action:none;
   }
   #joyKnob { position:absolute; width:54px; height:54px; border-radius:50%; left:50%; top:50%;
@@ -102,6 +102,74 @@
   #msgInput::placeholder { color:#8fa0bf; }
   #sendBtn { flex:0 0 auto; background:linear-gradient(180deg,#f0d47c,#c9a227); color:#1a1405;
     border:0; border-radius:14px; font-size:16px; font-weight:800; padding:0 24px; min-height:50px; }
+  .icon-btn { flex:0 0 50px; width:50px; min-height:50px; border-radius:14px; display:flex;
+    align-items:center; justify-content:center; background:rgba(9,15,27,.94); color:#f0d47c;
+    border:1px solid rgba(227,197,88,.45); padding:0; }
+  .icon-btn svg { width:23px; height:23px; }
+  .icon-btn:active { background:rgba(201,162,39,.4); }
+  .icon-btn.recording { background:#8a1f2d; color:#fff; border-color:#ff8fa0; }
+  #composerCol { display:flex; flex-direction:column; gap:8px; flex:1; min-width:0; }
+  .composer-row { display:flex; gap:8px; align-items:stretch; }
+  #attachTray { display:none; flex-wrap:wrap; gap:8px; max-height:132px; overflow-y:auto;
+    background:rgba(9,15,27,.94); border:1px solid rgba(227,197,88,.4); border-radius:14px; padding:8px; }
+  #attachTray.show { display:flex; }
+  .tray-item { position:relative; display:flex; align-items:center; gap:8px; max-width:100%;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:12px;
+    padding:6px 8px; font-size:12.5px; color:#eef2fb; }
+  .tray-item img, .tray-item video { width:44px; height:44px; object-fit:cover; border-radius:8px; background:#000; }
+  .tray-item .t-name { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; }
+  .tray-item .t-size { color:#a9b8d4; }
+  .tray-item audio { height:36px; max-width:190px; }
+  .tray-x { width:30px; min-height:30px; border-radius:9px; border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08); color:#fff; font-size:14px; padding:0; flex:0 0 auto; }
+  #recBar { display:none; align-items:center; gap:10px; background:rgba(60,12,20,.96);
+    border:1px solid rgba(255,143,160,.55); border-radius:14px; padding:8px 12px; color:#ffe3e8; }
+  #recBar.show { display:flex; }
+  .rec-dot { width:13px; height:13px; border-radius:50%; background:#ff3b57; flex:0 0 auto;
+    animation:recPulse 1s ease-in-out infinite; }
+  @keyframes recPulse { 50% { opacity:.25; transform:scale(.8); } }
+  @media (prefers-reduced-motion: reduce) { .rec-dot { animation:none; } }
+  #recTime { font-weight:800; font-size:16px; min-width:48px; text-align:center; font-variant-numeric:tabular-nums; }
+  .rec-wave { display:flex; align-items:center; gap:3px; flex:1; height:30px; overflow:hidden; }
+  .rec-wave i { width:4px; border-radius:3px; background:#ff8fa0; height:8px; transition:height .12s; }
+  .rec-btn { border-radius:11px; font-size:14.5px; font-weight:800; padding:9px 16px; min-height:42px; border:0; }
+  .rec-done { background:linear-gradient(180deg,#f0d47c,#c9a227); color:#1a1405; }
+  .rec-cancel { background:rgba(255,255,255,.1); color:#ffe3e8; border:1px solid rgba(255,255,255,.25); }
+  .media-actions { display:flex; gap:8px; margin-bottom:12px; }
+  .media-actions button { flex:1; border-radius:12px; font-size:14.5px; font-weight:800; padding:11px 8px;
+    background:rgba(201,162,39,.16); color:#ffe9a8; border:1px solid rgba(227,197,88,.5); min-height:46px; }
+  .att-list { display:flex; flex-direction:column; gap:8px; margin-top:9px; }
+  .att-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13);
+    border-radius:12px; padding:8px; }
+  .att-card img.att-media { width:100%; max-height:260px; object-fit:contain; border-radius:9px; background:#000; display:block; }
+  .att-card video.att-media { width:100%; max-height:300px; border-radius:9px; background:#000; display:block; }
+  .att-card audio { width:100%; height:40px; display:block; }
+  .att-meta { display:flex; align-items:center; gap:8px; margin-top:7px; font-size:12.5px; color:#c9d2e6; }
+  .att-meta .a-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; color:#f3ead2; }
+  .att-ext { flex:0 0 auto; background:rgba(201,162,39,.25); color:#ffe9a8; border:1px solid rgba(227,197,88,.45);
+    border-radius:8px; padding:4px 8px; font-weight:800; font-size:11.5px; direction:ltr; }
+  .att-btns { display:flex; gap:7px; margin-top:8px; flex-wrap:wrap; }
+  .att-btns button, .att-btns a { border-radius:9px; font-size:13px; font-weight:800; padding:8px 13px;
+    min-height:38px; display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; }
+  .att-open { background:rgba(255,255,255,.09); color:#f3ead2; border:1px solid rgba(255,255,255,.2); }
+  .att-share { background:linear-gradient(180deg,#43c47e,#1f9d63); color:#04150b; border:0; }
+  .att-del { background:transparent; color:#ff9db0; border:1px solid rgba(255,143,160,.45); }
+  .att-gone { font-size:12.5px; color:#a9b8d4; line-height:1.8; }
+  .speak-btn { margin-top:8px; border-radius:9px; font-size:13px; font-weight:800; padding:7px 13px;
+    min-height:36px; background:rgba(201,162,39,.16); color:#ffe9a8; border:1px solid rgba(227,197,88,.45); }
+  #dropHint { position:absolute; inset:10px; z-index:40; display:none; align-items:center; justify-content:center;
+    border:2.5px dashed #e3c558; border-radius:20px; background:rgba(9,15,27,.82); color:#ffe9a8;
+    font-size:22px; font-weight:800; pointer-events:none; text-align:center; padding:20px; }
+  #dropHint.show { display:flex; }
+  #attachMenu { display:none; flex-direction:column; gap:8px; background:rgba(9,15,27,.97);
+    border:1px solid rgba(227,197,88,.5); border-radius:16px; padding:10px;
+    box-shadow:0 16px 44px rgba(0,0,0,.55); }
+  #attachMenu.show { display:flex; }
+  #attachMenu button { border-radius:12px; font-size:15.5px; font-weight:800; padding:13px 14px;
+    min-height:50px; text-align:start; background:rgba(255,255,255,.07); color:#f7efdb;
+    border:1px solid rgba(255,255,255,.16); }
+  #attachMenu button small { display:block; font-size:12.5px; font-weight:600; color:#a9b8d4; margin-top:2px; }
+  #attachMenu .am-cancel { text-align:center; color:#ff9db0; }
 
   /* ---------- Panels ---------- */
   .panel {
@@ -185,12 +253,23 @@
     .brand { font-size:14px; padding:7px 10px; }
     .chip { display:none; }
     .tool-btn { font-size:13px; padding:7px 10px; }
-    #joy { width:108px; height:108px; bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    .panel { top:58px; max-height:calc(100dvh - 180px); }
-    #whoBtn { max-width:none; flex-basis:132px; font-size:13px; padding:0 8px; }
-    #sendBtn { padding:0 16px; }
+    #joy { width:108px; height:108px; bottom:calc(112px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .panel { top:58px; max-height:calc(100dvh - 236px); }
+    #whoBtn { max-width:none; flex:1 1 100%; font-size:13.5px; padding:0 12px;
+      min-height:38px; text-align:start; }
+    #sendBtn { padding:0 16px; font-size:15.5px; }
+    .icon-btn { flex-basis:48px; width:48px; }
+    .composer-row { gap:6px; flex-wrap:wrap; }
+    #joy { bottom:calc(156px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .panel { max-height:calc(100dvh - 236px); }
+    #writebar { inset-inline:8px; gap:6px; }
+    .tray-item audio { max-width:140px; }
   }
 </style>
+<link rel="icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b1220" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body>
 
@@ -218,7 +297,7 @@
   </svg>
   <h1>شركة <span class="gold">علي</span> الافتراضية</h1>
   <p class="lead">صالة مفتوحة وحدة، سند في مكتبه على شرفة الدوحة، ومساعدك جنبه.
-    ادخل، امشِ بين الموظفين، واكتب لهم مهمتك وهم يردّون عليك ويشتغلون قدامك.</p>
+    ادخل، امشِ بين الموظفين، وكلّمهم كتابة أو صوت، وارفع لهم صور وفيديوهات وأي ملفات، وهم يردّون عليك ويشتغلون قدامك.</p>
   <button class="big-btn" id="enterBtn" type="button">ادخل الشركة</button>
   <button class="ghost-btn" id="downloadBtnIntro" type="button">تنزيل النسخة المستقلة (ملف واحد)</button>
   <div id="loading"><span class="spin"></span>جاري تجهيز الشركة…</div>
@@ -238,6 +317,7 @@
     <button class="tool-btn" id="mapBtn" type="button">الخريطة</button>
     <button class="tool-btn" id="tasksBtn" type="button">المهام</button>
     <button class="tool-btn" id="chatBtn" type="button">المحادثة</button>
+    <button class="tool-btn" id="filesBtn" type="button">الملفات</button>
     <button class="tool-btn" id="soundBtn" type="button" aria-pressed="false">الصوت: مقفل</button>
     <button class="tool-btn" id="importBtn" type="button">استيراد نتيجة سند</button>
     <button class="tool-btn" id="downloadBtn" type="button">تنزيل النسخة</button>
@@ -247,11 +327,38 @@
 
   <div id="joy" aria-label="عصا التحكم للمشي"><div id="joyKnob"></div><div id="joyLabel">امشِ هنا</div></div>
 
+  <div id="dropHint">اترك الملفات هنا وترفع للفريق على طول</div>
+
   <div id="writebar">
-    <button class="tool-btn" id="whoBtn" type="button" title="اختر من تكلمه">إلى: مساعد علي</button>
-    <input id="msgInput" type="text" autocomplete="off"
-      placeholder="اكتب مهمتك هنا… مثال: صمم إعلان للمنشفة" aria-label="اكتب رسالتك للفريق" />
-    <button id="sendBtn" type="button">أرسل</button>
+    <div id="composerCol">
+      <div id="attachMenu" aria-label="اختر نوع الرفع">
+        <button id="pickMediaBtn" type="button">صورة أو فيديو<small>من الكاميرا أو المعرض على جوالك</small></button>
+        <button id="pickAnyBtn" type="button">أي ملف ثاني<small>PDF، وورد، إكسل، صوت، ملف مضغوط، أي نوع — وتقدر تختار أكثر من ملف</small></button>
+        <button class="am-cancel" id="attachCancelBtn" type="button">إلغاء</button>
+      </div>
+      <div id="attachTray" aria-label="ملفات جاهزة للإرسال"></div>
+      <div id="recBar" aria-label="جاري تسجيل الصوت">
+        <span class="rec-dot"></span>
+        <span id="recTime">0:00</span>
+        <div class="rec-wave" id="recWave" aria-hidden="true"></div>
+        <button class="rec-btn rec-cancel" id="recCancelBtn" type="button">إلغاء</button>
+        <button class="rec-btn rec-done" id="recDoneBtn" type="button">تم، جهّز الصوت</button>
+      </div>
+      <div class="composer-row">
+        <button class="tool-btn" id="whoBtn" type="button" title="اختر من تكلمه">إلى: مساعد علي</button>
+        <button class="icon-btn" id="attachBtn" type="button" title="ارفع صور أو فيديو أو أي ملفات" aria-label="ارفع ملفات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <button class="icon-btn" id="micBtn" type="button" title="سجّل صوتك وتكلم مع الفريق" aria-label="سجّل رسالة صوتية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+        <input id="msgInput" type="text" autocomplete="off"
+          placeholder="اكتب، أو سجّل صوت، أو ارفع ملفات…" aria-label="اكتب رسالتك للفريق" />
+        <button id="sendBtn" type="button">أرسل</button>
+      </div>
+    </div>
+    <input id="fileInput" type="file" multiple hidden aria-label="اختر أي ملفات للرفع" />
+    <input id="mediaInput" type="file" multiple accept="image/*,video/*" hidden aria-label="اختر صور أو فيديوهات" />
   </div>
 
   <!-- Chat panel -->
@@ -260,6 +367,10 @@
       <button class="close-btn" data-close="chatPanel" type="button" aria-label="إغلاق">✕</button></div>
     <div class="panel-body">
       <div id="staffGrid"></div>
+      <div class="media-actions">
+        <button id="chatMicBtn" type="button">سجّل صوت وتكلم</button>
+        <button id="chatAttachBtn" type="button">ارفع صور / فيديو / ملفات</button>
+      </div>
       <div id="chatLog"></div>
     </div>
   </section>
@@ -294,6 +405,19 @@
     <div class="panel-head"><h2>شاشات فارس — شغل الموظفين الحين</h2>
       <button class="close-btn" data-close="securityPanel" type="button" aria-label="إغلاق">✕</button></div>
     <div class="panel-body" id="securityBody"></div>
+  </section>
+  <!-- Files panel -->
+  <section class="panel" id="filesPanel" aria-label="ملفات الشركة">
+    <div class="panel-head"><h2>ملفات الشركة</h2>
+      <button class="close-btn" data-close="filesPanel" type="button" aria-label="إغلاق">✕</button></div>
+    <div class="panel-body">
+      <p class="hint">كل صوت وصورة وفيديو وملف رفعته للفريق بهالجلسة تلقاه هنا: شغّله، نزّله، أو شاركه لسند بالواتساب. الملفات نفسها ما تنحفظ بعد إغلاق الصفحة، فأرسل المهمة لسند قبل ما تسكّر.</p>
+      <div class="media-actions">
+        <button id="filesMicBtn" type="button">سجّل صوت جديد</button>
+        <button id="filesAttachBtn" type="button">ارفع ملفات جديدة</button>
+      </div>
+      <div id="filesBody"></div>
+    </div>
   </section>
   <!-- Import Sand's result / company data -->
   <section class="panel" id="importPanel" aria-label="استيراد نتيجة سند">
@@ -404,6 +528,336 @@ function load(){
   } catch(e){}
 }
 
+/* ================= Voice + files (all types) =================
+   Blobs live in this session's memory: preview, play, download and
+   share-to-Sand all work here; names/sizes ride along in saved tasks. */
+var attachments = {};   /* id -> {id,name,type,size,kind,blob,url,at,taskId,transcript,duration} */
+var pendingAttIds = []; /* staged in the composer tray, sent with next message */
+function attKind(type, name){
+  type = (type || "").toLowerCase(); name = (name || "").toLowerCase();
+  if (type.indexOf("image/") === 0 || /\.(png|jpe?g|gif|webp|bmp|svg|avif|heic|heif)$/.test(name)) return "image";
+  if (type.indexOf("video/") === 0 || /\.(mp4|mov|webm|mkv|avi|m4v|3gp)$/.test(name)) return "video";
+  if (type.indexOf("audio/") === 0 || /\.(mp3|m4a|ogg|oga|wav|aac|opus|flac)$/.test(name)) return "audio";
+  return "file";
+}
+function kindLabel(kind){
+  return {image:"صورة", video:"فيديو", audio:"صوت", file:"ملف"}[kind] || "ملف";
+}
+function fmtSize(n){
+  if (!n && n !== 0) return "";
+  if (n < 1024) return n + " بايت";
+  if (n < 1024*1024) return (n/1024).toFixed(0) + " كيلوبايت";
+  if (n < 1024*1024*1024) return (n/1024/1024).toFixed(1) + " ميغابايت";
+  return (n/1024/1024/1024).toFixed(2) + " غيغابايت";
+}
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  return Math.floor(sec/60) + ":" + ("0" + (sec % 60)).slice(-2);
+}
+function registerAttachment(blob, name, extra){
+  var id = "a" + Date.now() + Math.floor(Math.random()*99999);
+  var att = {
+    id:id, name:name || "ملف", type:blob.type || "", size:blob.size || 0,
+    kind:attKind(blob.type, name), blob:blob, url:URL.createObjectURL(blob),
+    at:Date.now(), taskId:null, transcript:"", duration:0
+  };
+  if (extra) for (var k in extra) att[k] = extra[k];
+  attachments[id] = att;
+  updateFilesBtn();
+  return att;
+}
+function attMeta(att){
+  return {name:att.name, type:att.type, size:att.size, kind:att.kind,
+          transcript:att.transcript || "", duration:att.duration || 0};
+}
+function liveAtts(ids){
+  return (ids || []).map(function(id){ return attachments[id]; }).filter(Boolean);
+}
+function updateFilesBtn(){
+  var n = Object.keys(attachments).length;
+  var b = $("filesBtn");
+  if (b) b.textContent = "الملفات" + (n ? " (" + n + ")" : "");
+}
+function downloadAtt(att){
+  var a = document.createElement("a");
+  a.href = att.url; a.download = att.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function shareAtts(atts, text){
+  /* Resolves true if the system share sheet took the files. */
+  if (!atts.length) return Promise.resolve(false);
+  try {
+    var files = atts.map(function(att){
+      return new File([att.blob], att.name, {type: att.type || "application/octet-stream"});
+    });
+    if (navigator.canShare && navigator.canShare({files:files}) && navigator.share) {
+      return navigator.share({files:files, text:text || "", title:"شركة علي الافتراضية"})
+        .then(function(){ return true; })
+        .catch(function(err){
+          if (err && err.name === "AbortError") return "aborted";
+          return false;
+        });
+    }
+  } catch(e) {}
+  return Promise.resolve(false);
+}
+function deleteAtt(id){
+  var att = attachments[id];
+  if (!att) return;
+  try { URL.revokeObjectURL(att.url); } catch(e){}
+  delete attachments[id];
+  pendingAttIds = pendingAttIds.filter(function(x){ return x !== id; });
+  renderTray(); renderFiles(); renderChat(); renderTasks(); updateFilesBtn();
+  toast("حذفت «" + att.name + "» من الشركة", 3500);
+}
+function attCard(att, opts){
+  opts = opts || {};
+  var card = document.createElement("div"); card.className = "att-card";
+  if (att.kind === "image") {
+    var img = document.createElement("img");
+    img.className = "att-media"; img.src = att.url; img.alt = att.name; img.loading = "lazy";
+    card.appendChild(img);
+  } else if (att.kind === "video") {
+    var vid = document.createElement("video");
+    vid.className = "att-media"; vid.src = att.url; vid.controls = true;
+    vid.preload = "metadata"; vid.playsInline = true;
+    card.appendChild(vid);
+  } else if (att.kind === "audio") {
+    var aud = document.createElement("audio");
+    aud.src = att.url; aud.controls = true; aud.preload = "metadata";
+    card.appendChild(aud);
+  }
+  var meta = document.createElement("div"); meta.className = "att-meta";
+  var ext = document.createElement("span"); ext.className = "att-ext";
+  var m = att.name.match(/\.([A-Za-z0-9]{1,8})$/);
+  ext.textContent = m ? m[1].toUpperCase() : kindLabel(att.kind);
+  meta.appendChild(ext);
+  var nm = document.createElement("span"); nm.className = "a-name";
+  nm.textContent = att.name + (att.duration ? " • " + fmtDur(att.duration) : "");
+  nm.title = att.name;
+  meta.appendChild(nm);
+  var sz = document.createElement("span"); sz.textContent = fmtSize(att.size);
+  meta.appendChild(sz);
+  card.appendChild(meta);
+  if (att.transcript) {
+    var tr = document.createElement("div"); tr.className = "att-gone";
+    tr.textContent = "نص الصوت: " + att.transcript;
+    card.appendChild(tr);
+  }
+  var btns = document.createElement("div"); btns.className = "att-btns";
+  var open = document.createElement("a"); open.className = "att-open";
+  open.href = att.url; open.target = "_blank"; open.rel = "noopener";
+  open.textContent = att.kind === "file" ? "فتح الملف" : "فتح بحجم كامل";
+  btns.appendChild(open);
+  var dl = document.createElement("button"); dl.type = "button"; dl.className = "att-open";
+  dl.textContent = "تنزيل";
+  dl.onclick = function(){ downloadAtt(att); };
+  btns.appendChild(dl);
+  var sh = document.createElement("button"); sh.type = "button"; sh.className = "att-share";
+  sh.textContent = "مشاركة لسند";
+  sh.onclick = function(){
+    shareAtts([att], "ملف من شركة علي الافتراضية: " + att.name).then(function(ok){
+      if (ok === true) toast("شاركت الملف — اختر سند بالواتساب وأرسله", 5000);
+      else if (ok === "aborted") toast("ما أرسلت شي، الملف بعده عندك بالشركة", 4000);
+      else { downloadAtt(att); toast("المشاركة المباشرة ما تشتغل بهالمتصفح، نزّلت لك الملف عشان ترفقه عند سند بالواتساب بنفسك", 7000); }
+    });
+  };
+  btns.appendChild(sh);
+  if (opts.deletable) {
+    var del = document.createElement("button"); del.type = "button"; del.className = "att-del";
+    del.textContent = "حذف";
+    del.onclick = function(){ deleteAtt(att.id); };
+    btns.appendChild(del);
+  }
+  card.appendChild(btns);
+  return card;
+}
+function attListEl(ids, metas){
+  var wrap = document.createElement("div"); wrap.className = "att-list";
+  var live = liveAtts(ids);
+  live.forEach(function(att){ wrap.appendChild(attCard(att)); });
+  var gone = (metas || []).filter(function(mt){
+    return !live.some(function(att){ return att.name === mt.name && att.size === mt.size; });
+  });
+  gone.forEach(function(mt){
+    var d = document.createElement("div"); d.className = "att-card";
+    var g = document.createElement("div"); g.className = "att-gone";
+    g.textContent = kindLabel(mt.kind) + ": " + mt.name + " (" + fmtSize(mt.size) + ")" +
+      (mt.transcript ? "\nنص الصوت: " + mt.transcript : "") +
+      "\nالملف نفسه كان بجلسة سابقة، ارفعه من جديد إذا تبي ترسله.";
+    g.style.whiteSpace = "pre-wrap";
+    d.appendChild(g); wrap.appendChild(d);
+  });
+  return wrap.children.length ? wrap : null;
+}
+function renderFiles(){
+  var body = $("filesBody"); if (!body) return;
+  var all = Object.keys(attachments).map(function(id){ return attachments[id]; })
+    .sort(function(a,b){ return b.at - a.at; });
+  body.innerHTML = "";
+  if (!all.length) {
+    body.innerHTML = '<p class="empty-note">ما رفعت ملفات بعد يا علي.<br>اضغط «ارفع ملفات جديدة» واختر صور أو فيديوهات أو أي ملفات، أو سجّل صوتك وتكلم مع الفريق.</p>';
+    return;
+  }
+  all.forEach(function(att){
+    var wrap = document.createElement("div");
+    wrap.style.marginBottom = "10px";
+    wrap.appendChild(attCard(att, {deletable:true}));
+    body.appendChild(wrap);
+  });
+}
+function renderTray(){
+  var tray = $("attachTray"); if (!tray) return;
+  tray.innerHTML = "";
+  var atts = liveAtts(pendingAttIds);
+  tray.classList.toggle("show", atts.length > 0);
+  atts.forEach(function(att){
+    var item = document.createElement("div"); item.className = "tray-item";
+    if (att.kind === "image" || att.kind === "video") {
+      var th = document.createElement(att.kind === "image" ? "img" : "video");
+      th.src = att.url; th.alt = "";
+      if (att.kind === "video") { th.muted = true; th.preload = "metadata"; th.playsInline = true; }
+      item.appendChild(th);
+    }
+    if (att.kind === "audio") {
+      var au = document.createElement("audio");
+      au.src = att.url; au.controls = true; au.preload = "metadata";
+      item.appendChild(au);
+    }
+    var info = document.createElement("div");
+    var nm = document.createElement("div"); nm.className = "t-name";
+    nm.textContent = att.name; nm.title = att.name;
+    var sz = document.createElement("div"); sz.className = "t-size";
+    sz.textContent = kindLabel(att.kind) + " • " + fmtSize(att.size) +
+      (att.duration ? " • " + fmtDur(att.duration) : "");
+    info.appendChild(nm); info.appendChild(sz);
+    item.appendChild(info);
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "tray-x"; x.textContent = "✕";
+    x.setAttribute("aria-label", "إزالة " + att.name);
+    x.onclick = function(){
+      pendingAttIds = pendingAttIds.filter(function(id){ return id !== att.id; });
+      renderTray();
+    };
+    item.appendChild(x);
+    tray.appendChild(item);
+  });
+}
+function stageFiles(fileList){
+  var files = Array.prototype.slice.call(fileList || []);
+  if (!files.length) return;
+  files.forEach(function(f){
+    var att = registerAttachment(f, f.name || "ملف");
+    pendingAttIds.push(att.id);
+  });
+  renderTray();
+  var names = files.map(function(f){ return f.name; }).join("، ");
+  toast("جهّزت " + files.length + " ملف للإرسال: " + names + " — اكتب رسالتك أو اضغط أرسل على طول", 6000);
+  $("msgInput").focus();
+}
+
+/* ---- voice recording + speech-to-text (when the browser offers it) ---- */
+var rec = null; /* {mr, stream, chunks, startedAt, timer, cancelled} — audio stays on-device until Ali shares it */
+function pickAudioMime(){
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+  var cands = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/ogg"];
+  for (var i=0;i<cands.length;i++) if (MediaRecorder.isTypeSupported(cands[i])) return cands[i];
+  return "";
+}
+function extForMime(mime){
+  if (/mp4/.test(mime)) return "m4a";
+  if (/ogg/.test(mime)) return "ogg";
+  if (/mpeg|mp3/.test(mime)) return "mp3";
+  return "webm";
+}
+function startRecording(){
+  if (rec) { stopRecording(false); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    toast("التسجيل الصوتي ما يشتغل بهالمتصفح يا علي. جرّب كروم على الجوال، أو ارفع ملف صوت جاهز بزر المشبك.", 8000);
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mime = pickAudioMime();
+    var mr;
+    try { mr = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream); }
+    catch(e) { mr = new MediaRecorder(stream); }
+    rec = {mr:mr, stream:stream, chunks:[], startedAt:Date.now(), transcript:"", cancelled:false, timer:null, analyser:null};
+    mr.ondataavailable = function(e){ if (e.data && e.data.size) rec.chunks.push(e.data); };
+    mr.onstop = finishRecording;
+    mr.start(250);
+    /* live level bars */
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        var ac = new AC();
+        var src = ac.createMediaStreamSource(stream);
+        var an = ac.createAnalyser(); an.fftSize = 64;
+        src.connect(an);
+        rec.analyser = an; rec.audioCtx = ac;
+      }
+    } catch(e) {}
+    $("recBar").classList.add("show");
+    $("micBtn").classList.add("recording");
+    $("micBtn").setAttribute("aria-label", "إيقاف التسجيل");
+    var wave = $("recWave"); wave.innerHTML = "";
+    for (var i=0;i<28;i++) wave.appendChild(document.createElement("i"));
+    rec.timer = setInterval(function(){
+      if (!rec) return;
+      var sec = (Date.now() - rec.startedAt) / 1000;
+      $("recTime").textContent = fmtDur(sec);
+      var bars = wave.children;
+      var level = 0.25 + Math.random()*0.4;
+      if (rec.analyser) {
+        var data = new Uint8Array(rec.analyser.frequencyBinCount);
+        rec.analyser.getByteFrequencyData(data);
+        var sum = 0; for (var j=0;j<data.length;j++) sum += data[j];
+        level = Math.min(1, (sum/data.length) / 90);
+      }
+      for (var b=0;b<bars.length;b++)
+        bars[b].style.height = (5 + level * 24 * (0.4 + Math.random()*0.6)) + "px";
+      if (sec >= 300) stopRecording(false); /* 5 minutes max per voice note */
+    }, 140);
+    $("recTime").textContent = "0:00";
+    toast("يسجّل الحين يا علي… تكلم، وبعدها اضغط «تم، جهّز الصوت»", 4500);
+  }).catch(function(){
+    toast("ما قدرت أوصل للمايك يا علي. اسمح للمتصفح باستخدام الميكروفون، وافتح الشركة من رابطها الآمن https مو من ملف منزل، وبعدها اضغط زر المايك مرة ثانية.", 9500);
+  });
+}
+function stopRecording(cancelled){
+  if (!rec) return;
+  rec.cancelled = !!cancelled;
+  clearInterval(rec.timer);
+  try { if (rec.mr.state !== "inactive") rec.mr.stop(); else finishRecording(); }
+  catch(e) { finishRecording(); }
+}
+function finishRecording(){
+  if (!rec) return;
+  var done = rec; rec = null;
+  done.stream.getTracks().forEach(function(t){ t.stop(); });
+  if (done.audioCtx) { try { done.audioCtx.close(); } catch(e){} }
+  $("recBar").classList.remove("show");
+  $("micBtn").classList.remove("recording");
+  $("micBtn").setAttribute("aria-label", "سجّل رسالة صوتية");
+  if (done.cancelled) { toast("لغيت التسجيل يا علي", 3000); return; }
+  var type = (done.mr && done.mr.mimeType) || (done.chunks[0] && done.chunks[0].type) || "audio/webm";
+  var blob = new Blob(done.chunks, {type:type});
+  if (!blob.size) { toast("التسجيل طلع فاضي يا علي، جرّب مرة ثانية وقرّب من المايك", 6000); return; }
+  var dur = (Date.now() - done.startedAt) / 1000;
+  var stamp = new Date().toLocaleTimeString("ar-QA", {hour:"numeric", minute:"2-digit"});
+  var att = registerAttachment(blob, "رسالة صوتية " + stamp + "." + extForMime(type),
+    {transcript: done.transcript || "", duration: dur});
+  pendingAttIds.push(att.id);
+  renderTray();
+  if (done.transcript) {
+    var cur = $("msgInput").value.trim();
+    $("msgInput").value = cur ? cur + " " + done.transcript : done.transcript;
+    toast("سجلت صوتك وحوّلته لنص بالخانة — راجعه واضغط أرسل، والصوت نفسه يروح معه", 7000);
+  } else {
+    toast("جهّز صوتك (" + fmtDur(dur) + ") — اسمعه فوق واضغط أرسل عشان يوصل للفريق", 6500);
+  }
+  $("msgInput").focus();
+}
+
 /* ================= UI helpers ================= */
 function $(id){ return document.getElementById(id); }
 var toastTimer = null;
@@ -412,8 +866,8 @@ function toast(text, ms){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.classList.remove("show"); }, ms || 4200);
 }
-function speak(text){
-  if (!soundOn || !("speechSynthesis" in window)) return;
+function speak(text, force){
+  if ((!soundOn && !force) || !("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/\n+/g," "));
@@ -424,8 +878,11 @@ function speak(text){
 function say(emp, text, secs){
   emp.say = text; emp.sayUntil = performance.now() + (secs||5)*1000;
 }
-function addChat(kind, from, text, taskId){
-  chat.push({kind:kind, from:from||"", text:text, taskId:taskId||null, at:Date.now()});
+function addChat(kind, from, text, taskId, attIds){
+  var atts = liveAtts(attIds);
+  chat.push({kind:kind, from:from||"", text:text, taskId:taskId||null, at:Date.now(),
+    attIds: atts.map(function(a){return a.id;}),
+    attMeta: atts.map(attMeta)});
   if (chat.length > 120) chat = chat.slice(-120);
   renderChat(); save();
 }
@@ -437,6 +894,14 @@ function renderChat(){
     div.className = "msg " + m.kind;
     if (m.from) { var f=document.createElement("span"); f.className="from"; f.textContent=m.from; div.appendChild(f); }
     div.appendChild(document.createTextNode(m.text));
+    var attEl = attListEl(m.attIds, m.attMeta);
+    if (attEl) div.appendChild(attEl);
+    if (m.kind === "them" && m.text) {
+      var sp = document.createElement("button");
+      sp.type = "button"; sp.className = "speak-btn"; sp.textContent = "اسمع الرد بصوت";
+      (function(txt){ sp.onclick = function(){ speak(txt, true); }; })(m.text);
+      div.appendChild(sp);
+    }
     if (m.taskId) {
       var t = tasks.filter(function(x){return x.id===m.taskId;})[0];
       if (t && t.status === "ready_to_send") {
@@ -533,9 +998,25 @@ function taskCard(t){
     lk.href = t.link; lk.target = "_blank"; lk.rel = "noopener";
     lk.textContent = "فتح رابط النتيجة: " + t.link; card.appendChild(lk);
   }
+  var taskAttEl = attListEl(t.attIds, t.attMeta);
+  if (taskAttEl) card.appendChild(taskAttEl);
+  if (liveAtts(t.attIds).length > 1) {
+    var shAll = document.createElement("button"); shAll.className="send-sand-btn";
+    shAll.textContent = "مشاركة كل المرفقات لسند دفعة وحدة";
+    shAll.onclick = function(){
+      shareAtts(liveAtts(t.attIds), taskTextForSand(t)).then(function(ok){
+        if (ok === true) toast("شاركت المرفقات — اختر سند بالواتساب وأرسلها", 5500);
+        else if (ok === "aborted") toast("ما أرسلت شي، المرفقات بعدها بالمهمة", 4000);
+        else toast("المشاركة المباشرة ما تشتغل بهالمتصفح — نزّل كل ملف من بطاقته وارفقه عند سند بالواتساب", 7500);
+      });
+    };
+    card.appendChild(shAll);
+  }
   if (t.status === "ready_to_send") {
     var sb = document.createElement("button"); sb.className="send-sand-btn";
-    sb.textContent = "أرسل المهمة لسند (نسخ + واتساب)";
+    sb.textContent = liveAtts(t.attIds).length
+      ? "أرسل المهمة والمرفقات لسند"
+      : "أرسل المهمة لسند (نسخ + واتساب)";
     sb.onclick = function(){ sendTaskToSand(t.id); };
     card.appendChild(sb);
   }
@@ -637,23 +1118,29 @@ function ceoDistribute(emp){
     if (ceo.state === "distribute") { ceo.state = "walk"; ceo.tx = ceo.home[0]; ceo.ty = ceo.home[1]; }
   }, 6500);
 }
-function createTask(text, emp, route, viaAssistant){
+function createTask(text, emp, route, viaAssistant, attIds){
   var t = {
     id: "t" + Date.now() + Math.floor(Math.random()*999),
     code: "مهمة-" + (tasks.length + 1),
     title: text, empId: emp.id,
     steps: ["استلام المهمة وتنظيمها"].concat(route ? route.steps.slice() : ["تنفيذ الشغل عند سند","مراجعة الجودة","تسليم النتيجة لعلي"]),
     status: "ready_to_send", version: 1, result: "", link: "", revisionNote: "",
+    attIds: liveAtts(attIds).map(function(a){return a.id;}),
+    attMeta: liveAtts(attIds).map(attMeta),
     createdAt: Date.now()
   };
   tasks.push(t);
+  liveAtts(t.attIds).forEach(function(a){ a.taskId = t.id; });
   bringTeam(emp);
   if (viaAssistant) ceoDistribute(emp);
   say(emp, "استلمت المهمة ونظّمتها يا علي، جاهزة ترسلها لسند.", 6);
   addChat("them", "سند — الرئيس التنفيذي",
     "نظّمنا مهمتك يا علي: «" + text + "»\nالقسم: " + emp.dept + " • المسؤول: " + emp.name +
     " • المراقب: " + supervisorOf(emp.id).name +
-    "\nأنا العقل الأساسي وأشتغل عليها فعلياً من الواتساب. اضغط الزر تحت وأرسلها لي هناك، والفريق هنا يتابع وينظّم ويسلّمك النتيجة أول ما أرجعها لك.", t.id);
+    (t.attMeta.length ? "\nالمرفقات: " + t.attMeta.map(function(m){return kindLabel(m.kind) + " «" + m.name + "»";}).join("، ") : "") +
+    "\nأنا العقل الأساسي وأشتغل عليها فعلياً من الواتساب. اضغط الزر تحت وأرسلها لي هناك" +
+    (t.attMeta.length ? " مع المرفقات" : "") +
+    "، والفريق هنا يتابع وينظّم ويسلّمك النتيجة أول ما أرجعها لك.", t.id, t.attIds);
   renderTasks(); save();
   return t;
 }
@@ -670,6 +1157,15 @@ function taskTextForSand(t){
   ];
   t.steps.forEach(function(st, i){ lines.push((i+1) + ". " + st); });
   if (t.version > 1) lines.push("هذي النسخة " + t.version + " — تعديل مطلوب: " + t.revisionNote);
+  if (t.attMeta && t.attMeta.length) {
+    lines.push("المرفقات اللي أرسلها علي مع المهمة (" + t.attMeta.length + "):");
+    t.attMeta.forEach(function(mt, i){
+      lines.push((i+1) + ". " + kindLabel(mt.kind) + ": " + mt.name + " (" + fmtSize(mt.size) + ")" +
+        (mt.duration ? " مدته " + fmtDur(mt.duration) : ""));
+      if (mt.transcript) lines.push("   نص الصوت: " + mt.transcript);
+    });
+    lines.push("الملفات نفسها توصلك مع هالرسالة أو برسائل بعدها على طول.");
+  }
   lines.push("يا سند، أنت العقل الأساسي: اشتغل على المهمة فعلياً، ولما تخلص رد عليّ بهالصيغة عشان ألصقها في الشركة:");
   lines.push("مهمة: " + t.code);
   lines.push("الحالة: جاهزة");
@@ -693,12 +1189,36 @@ function sendTaskToSand(id){
   var t = tasks.filter(function(x){return x.id===id;})[0];
   if (!t) return;
   var text = taskTextForSand(t);
+  var atts = liveAtts(t.attIds);
+  if (atts.length) {
+    shareAtts(atts, text).then(function(ok){
+      if (ok === true) {
+        copyText(text);
+        markTaskWithSand(t, true);
+      } else if (ok === "aborted") {
+        toast("ما أرسلت شي يا علي، المهمة ومرفقاتها بعدها جاهزة عندك", 5000);
+      } else {
+        copyText(text);
+        markTaskWithSand(t, false);
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      }
+    });
+    return;
+  }
   copyText(text);
+  markTaskWithSand(t, false);
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+function markTaskWithSand(t, sharedFiles){
   t.status = "with_sand";
   say(byId.assistant, "أرسلتها لسند يا علي، الحين هي عنده.", 5);
-  addChat("sys", "", "المهمة «" + t.title + "» صارت عند سند — العقل الأساسي يشتغل عليها من الواتساب. نسخت نصها لك وفتحت الواتساب، الصقه عند سند وأرسله. أول ما يرد عليك بالنتيجة، الصق رده في «استيراد نتيجة سند».", t.id);
+  var note = sharedFiles
+    ? "المهمة «" + t.title + "» ومرفقاتها صارت عند سند — العقل الأساسي يشتغل عليها من الواتساب. أول ما يرد عليك بالنتيجة، الصق رده في «استيراد نتيجة سند»."
+    : liveAtts(t.attIds).length
+      ? "المهمة «" + t.title + "» صارت عند سند — نسخت نصها وفتحت الواتساب، الصقه عند سند، وبعدها ارفق الملفات من بطاقة المهمة بزر «مشاركة لسند» أو نزّلها وارفقها بنفسك. أول ما يرد بالنتيجة، الصق رده في «استيراد نتيجة سند»."
+      : "المهمة «" + t.title + "» صارت عند سند — العقل الأساسي يشتغل عليها من الواتساب. نسخت نصها لك وفتحت الواتساب، الصقه عند سند وأرسله. أول ما يرد عليك بالنتيجة، الصق رده في «استيراد نتيجة سند».";
+  addChat("sys", "", note, t.id);
   renderTasks(); renderChat(); save();
-  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
 function openImport(taskId){
   populateImportSelect(taskId);
@@ -817,12 +1337,20 @@ function askRevision(id){
   $("msgInput").focus();
   toast("اكتب التعديل تحت وأرسله، والفريق يرجع يشتغل عليه", 5000);
 }
-function startRevision(t, note){
+function startRevision(t, note, attIds){
   t.status = "ready_to_send"; t.version += 1; t.revisionNote = note;
+  var newAtts = liveAtts(attIds);
+  if (newAtts.length) {
+    t.attIds = (t.attIds || []).concat(newAtts.map(function(a){return a.id;}));
+    t.attMeta = (t.attMeta || []).concat(newAtts.map(attMeta));
+    newAtts.forEach(function(a){ a.taskId = t.id; });
+  }
   var emp = byId[t.empId];
   bringTeam(emp);
   say(emp, "حاضر يا علي، نظّمت التعديل وجاهز ترسله لسند.", 6);
-  addChat("them", emp.name, "حاضر يا علي، وصلني تعديلك: «" + note + "». نظّمته كنسخة " + t.version + " من المهمة، اضغط الزر وأرسله لسند بالواتساب وهو يشتغل عليه فعلياً.", t.id);
+  addChat("them", emp.name, "حاضر يا علي، وصلني تعديلك: «" + note + "»" +
+    (newAtts.length ? " مع " + newAtts.length + " مرفق" : "") +
+    ". نظّمته كنسخة " + t.version + " من المهمة، اضغط الزر وأرسله لسند بالواتساب وهو يشتغل عليه فعلياً.", t.id, t.attIds);
   renderTasks(); save();
 }
 
@@ -834,27 +1362,35 @@ function looksLikeTask(text){
   for (var i=0;i<TASK_VERBS.length;i++) if (text.indexOf(TASK_VERBS[i]) >= 0) return true;
   return text.length > 42;
 }
-function handleMessage(text){
-  text = text.trim();
-  if (!text) return;
+function handleMessage(text, attIds){
+  text = (text || "").trim();
+  var atts = liveAtts(attIds);
+  if (!text && !atts.length) return;
+  if (!text) {
+    text = atts.length === 1 && atts[0].kind === "audio"
+      ? "رسالة صوتية من علي — اسمعوها واشتغلوا عليها"
+      : "أرسلت لكم " + atts.length + " مرفق: " +
+        atts.map(function(a){ return kindLabel(a.kind) + " «" + a.name + "»"; }).join("، ") +
+        " — راجعوها واشتغلوا عليها";
+  }
   var target = byId[selectedId];
-  addChat("me", "علي", text);
+  addChat("me", "علي", text, null, atts.map(function(a){return a.id;}));
 
   if (pendingRevisionId) {
     var rt = tasks.filter(function(x){return x.id===pendingRevisionId;})[0];
     pendingRevisionId = null;
     $("msgInput").placeholder = "اكتب إلى " + target.name + "…";
-    if (rt) { startRevision(rt, text); return; }
+    if (rt) { startRevision(rt, text, atts.map(function(a){return a.id;})); return; }
   }
 
   var isGreet = GREET.some(function(g){ return text.indexOf(g) >= 0; }) && text.length < 30;
-  if (isGreet && !looksLikeTask(text)) {
+  if (isGreet && !looksLikeTask(text) && !atts.length) {
     say(target, "هلا وغلا يا علي.", 4);
     addChat("them", target.name, target.greet);
     speak(target.greet);
     return;
   }
-  if (/وين|أين|شنو الشغل|وش الشغل|حالة|تقدم|وصلتوا|خلصتوا/.test(text)) {
+  if (!atts.length && /وين|أين|شنو الشغل|وش الشغل|حالة|تقدم|وصلتوا|خلصتوا/.test(text)) {
     var act = activeTasks();
     var reply = act.length
       ? "الشغل ماشي يا علي:\n" + act.map(function(t){
@@ -865,7 +1401,7 @@ function handleMessage(text){
     speak(reply);
     return;
   }
-  if (!looksLikeTask(text)) {
+  if (!looksLikeTask(text) && !atts.length) {
     var ans = target.id === "assistant" || target.id === "ceo"
       ? "تمام يا علي، سمعتك. إذا تبيها مهمة للفريق اكتبها لي بصيغة طلب، مثال: «صمم إعلان للمنشفة» أو «اكتب وصف المنتج»، وأنا أوزّعها على القسم الصح وأتابعها لين توصلك النتيجة."
       : "تمام يا علي، وصلتني رسالتك. إذا تبي أبدأ شغل عليها اكتبها لي كمهمة واضحة وأبدأ على طول، ومراقب القسم يراجع شغلي ويسلّم الأفضل لسند.";
@@ -877,6 +1413,11 @@ function handleMessage(text){
 
   /* It's a task. Route it. */
   var route = routeFor(text);
+  if (!route && atts.length) {
+    var firstKind = atts[0].kind;
+    var byKind = {image:"image", video:"video", audio:"writer", file:"writer"}[firstKind];
+    if (byKind) route = ROUTES.filter(function(r){return r.id===byKind;})[0] || null;
+  }
   var emp = null;
   if (target.id !== "assistant" && target.id !== "ceo" && !target.sup &&
       ["cook","guard","cleaner"].indexOf(target.id) < 0) {
@@ -891,27 +1432,30 @@ function handleMessage(text){
 
   if (target.id === "assistant") {
     say(byId.assistant, "حاضر يا علي، أكلم سند الحين.", 4);
-    addChat("them", "مساعد علي", "حاضر يا علي، وصلتني. أكلم سند بنفسي الحين وهو يوزّعها.");
+    addChat("them", "مساعد علي", "حاضر يا علي، وصلتني" +
+      (atts.length ? " مع " + atts.length + " مرفق (" +
+        atts.map(function(a){return kindLabel(a.kind);}).join("، ") + ")" : "") +
+      ". أكلم سند بنفسي الحين وهو يوزّعها.");
     setTimeout(function(){
       say(byId.ceo, "وصلتني المهمة من مساعدك يا علي.", 4);
       addChat("them", "سند — الرئيس التنفيذي",
         "وصلتني من مساعدك يا علي. هذي شغل " + emp.dept + "، نظّمتها عند " + emp.name + " و" +
         supervisorOf(emp.id).name + " يراقب ويراجع. أرسلها لي بالواتساب بالزر اللي بيطلع لك وأنا أشتغل عليها فعلياً.");
-      createTask(text, emp, route, true);
+      createTask(text, emp, route, true, atts.map(function(a){return a.id;}));
       toast("نظّمنا المهمة عند " + emp.name + " — أرسلها لسند بالزر الأخضر", 5500);
     }, 1400);
   } else if (target.id === "ceo") {
     addChat("them", "سند — الرئيس التنفيذي",
       "حاضر يا علي، أنا أوزّعها بنفسي. نظّمتها عند " + emp.name + " من " + emp.dept + " و" +
       supervisorOf(emp.id).name + " يراجع. أرسلها لي بالواتساب وأشتغل عليها فعلياً.");
-    createTask(text, emp, route, true);
+    createTask(text, emp, route, true, atts.map(function(a){return a.id;}));
     toast("نظّمنا المهمة عند " + emp.name + " — أرسلها لسند بالزر الأخضر", 5000);
   } else {
     if (!emp.present) toast(emp.name + " رجع من بيته واستلم المهمة", 4500);
     addChat("them", emp.name,
       "حاضر يا علي، استلمت «" + text + "» ونظّمتها. " + supervisorOf(emp.id).name +
       " يراجع معي، وسند هو العقل الأساسي اللي يشتغل عليها فعلياً — أرسلها له بالواتساب بالزر اللي بيطلع لك.");
-    createTask(text, emp, route, false);
+    createTask(text, emp, route, false, atts.map(function(a){return a.id;}));
   }
   speak("حاضر يا علي، بدينا الشغل على مهمتك.");
 }
@@ -1361,16 +1905,17 @@ function loop(now){
 
 /* ================= Panels ================= */
 function openPanel(id){
-  ["chatPanel","tasksPanel","mapPanel","securityPanel","importPanel"].forEach(function(p){
+  ["chatPanel","tasksPanel","mapPanel","securityPanel","importPanel","filesPanel"].forEach(function(p){
     $(p).classList.toggle("open", p === id && !$(p).classList.contains("open") ? true : p === id);
   });
   if (id === "tasksPanel") renderTasks();
   if (id === "securityPanel") renderSecurity();
   if (id === "chatPanel") renderChat();
+  if (id === "filesPanel") renderFiles();
 }
 function togglePanel(id){
   var was = $(id).classList.contains("open");
-  ["chatPanel","tasksPanel","mapPanel","securityPanel","importPanel"].forEach(function(p){ $(p).classList.remove("open"); });
+  ["chatPanel","tasksPanel","mapPanel","securityPanel","importPanel","filesPanel"].forEach(function(p){ $(p).classList.remove("open"); });
   if (!was) openPanel(id);
 }
 
@@ -1454,6 +1999,55 @@ document.addEventListener("DOMContentLoaded", function(){
   $("exportDataBtn").addEventListener("click", exportCompanyData);
   $("importDataBtn").addEventListener("click", importCompanyData);
   $("whoBtn").addEventListener("click", function(){ togglePanel("chatPanel"); });
+  $("filesBtn").addEventListener("click", function(){ renderFiles(); togglePanel("filesPanel"); });
+  function pickFiles(){ $("attachMenu").classList.toggle("show"); }
+  $("attachBtn").addEventListener("click", pickFiles);
+  $("chatAttachBtn").addEventListener("click", pickFiles);
+  $("filesAttachBtn").addEventListener("click", pickFiles);
+  $("attachCancelBtn").addEventListener("click", function(){ $("attachMenu").classList.remove("show"); });
+  $("pickMediaBtn").addEventListener("click", function(){
+    $("attachMenu").classList.remove("show"); $("mediaInput").click();
+  });
+  $("pickAnyBtn").addEventListener("click", function(){
+    $("attachMenu").classList.remove("show"); $("fileInput").click();
+  });
+  $("fileInput").addEventListener("change", function(){
+    stageFiles(this.files);
+    this.value = "";
+  });
+  $("mediaInput").addEventListener("change", function(){
+    stageFiles(this.files);
+    this.value = "";
+  });
+  $("micBtn").addEventListener("click", startRecording);
+  $("chatMicBtn").addEventListener("click", startRecording);
+  $("filesMicBtn").addEventListener("click", startRecording);
+  $("recDoneBtn").addEventListener("click", function(){ stopRecording(false); });
+  $("recCancelBtn").addEventListener("click", function(){ stopRecording(true); });
+  /* drag & drop any files onto the company */
+  var dragDepth = 0;
+  document.addEventListener("dragenter", function(e){
+    if (!entered) return;
+    e.preventDefault(); dragDepth++;
+    $("dropHint").classList.add("show");
+  });
+  document.addEventListener("dragleave", function(e){
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) $("dropHint").classList.remove("show");
+  });
+  document.addEventListener("dragover", function(e){ if (entered) e.preventDefault(); });
+  document.addEventListener("drop", function(e){
+    if (!entered) return;
+    e.preventDefault(); dragDepth = 0;
+    $("dropHint").classList.remove("show");
+    if (e.dataTransfer && e.dataTransfer.files.length) stageFiles(e.dataTransfer.files);
+  });
+  /* paste images/files straight into the composer */
+  document.addEventListener("paste", function(e){
+    if (!entered || !e.clipboardData || !e.clipboardData.files.length) return;
+    e.preventDefault();
+    stageFiles(e.clipboardData.files);
+  });
   document.querySelectorAll("[data-close]").forEach(function(b){
     b.addEventListener("click", function(){ $(b.getAttribute("data-close")).classList.remove("open"); });
   });
@@ -1475,10 +2069,14 @@ document.addEventListener("DOMContentLoaded", function(){
   function send(){
     var input = $("msgInput");
     var text = input.value;
-    if (!text.trim()) return;
+    if (rec) { toast("أنت تسجّل الحين يا علي — اضغط «تم، جهّز الصوت» أول وبعدها أرسل", 5000); return; }
+    if (!text.trim() && !pendingAttIds.length) return;
+    var attIds = pendingAttIds.slice();
+    pendingAttIds = [];
+    renderTray();
     input.value = "";
-    handleMessage(text);
-    if (window.innerWidth > 760) openPanel("chatPanel");
+    handleMessage(text, attIds);
+    openPanel("chatPanel");
   }
   $("sendBtn").addEventListener("click", send);
   $("msgInput").addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
@@ -1531,7 +2129,8 @@ document.addEventListener("DOMContentLoaded", function(){
   });
 
   window.addEventListener("keydown", function(e){
-    if (document.activeElement === $("msgInput")) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT")) return;
     keys[e.key] = true;
     if (e.key.indexOf("Arrow") === 0) e.preventDefault();
   });
@@ -1548,5 +2147,6 @@ document.addEventListener("DOMContentLoaded", function(){
   clock(); setInterval(clock, 30000);
 });
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
